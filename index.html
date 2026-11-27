@@ -1,12 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blok Küp Oluşturucu</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232f56d6'/%3E%3Cstop offset='100%25' stop-color='%232e9e5b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpolygon points='50,16 82,34 50,52 18,34' fill='%23ffffff' stroke='%23141a26' stroke-width='3' stroke-linejoin='round'/%3E%3Cpolygon points='18,34 50,52 50,86 18,68' fill='%23f08a2c' stroke='%23141a26' stroke-width='3' stroke-linejoin='round'/%3E%3Cpolygon points='50,52 82,34 82,68 50,86' fill='%232e9e5b' stroke='%23141a26' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f56d6'/%3E%3Cpolygon points='50,16 82,34 50,52 18,34' fill='%23ffffff' stroke='%23141a26' stroke-width='3' stroke-linejoin='round'/%3E%3Cpolygon points='18,34 50,52 50,86 18,68' fill='%23f08a2c' stroke='%23141a26' stroke-width='3' stroke-linejoin='round'/%3E%3Cpolygon points='50,52 82,34 82,68 50,86' fill='%232e9e5b' stroke='%23141a26' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,8 90,30 50,52 10,30' fill='%23f5f5f2' stroke='%23141a26' stroke-width='4' stroke-linejoin='round'/%3E%3Cpolygon points='10,30 50,52 50,94 10,72' fill='%23f08a2c' stroke='%23141a26' stroke-width='4' stroke-linejoin='round'/%3E%3Cpolygon points='50,52 90,30 90,72 50,94' fill='%232e9e5b' stroke='%23141a26' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
   box-sizing:border-box;
@@ -88,16 +86,9 @@ h1{margin:0;font-size:1.4rem;line-height:1.1;letter-spacing:-.01em}
 #splash p{margin:0}
 [hidden]{display:none!important}
 .shell{height:100%;display:flex;flex-direction:column}
-.tabs{display:flex;align-items:center;gap:8px;padding:12px 16px 0}
+.tabs{display:flex;gap:8px;padding:12px 16px 0}
 .tab{min-height:3rem;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:1.02rem}
 .tab.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.profile-chip{margin-left:auto;display:flex;align-items:center;gap:10px;padding:4px 12px 4px 5px;border-radius:999px;border:2px solid var(--line);background:var(--panel);cursor:pointer;transition:transform .12s}
-.profile-chip:active{transform:scale(.97)}
-.avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--warm));color:#fff;font-weight:800;font-size:.95rem;border:1.5px solid var(--line)}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.profile-txt{display:flex;flex-direction:column;text-align:left;line-height:1.15}
-.profile-txt b{font-size:.82rem}
-.profile-txt span{font-size:.7rem;color:var(--muted)}
 .pane{flex:1;min-height:0}
 .btn.wide{grid-column:1/-1}
 .pbtns{display:flex;flex-wrap:wrap;gap:8px}
@@ -117,8 +108,6 @@ h1{margin:0;font-size:1.4rem;line-height:1.1;letter-spacing:-.01em}
 }
 @media (max-width:560px){
   .net{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"front back" "left right" "top bottom"}
-  .profile-txt{display:none}
-  .profile-chip{padding:4px}
 }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -133,20 +122,7 @@ h1{margin:0;font-size:1.4rem;line-height:1.1;letter-spacing:-.01em}
 <span class="sp-line"></span>
 </div></div>
 <div class="shell">
-<div class="tabs" role="tablist">
-  <button class="tab on" id="tabCube" type="button" role="tab" aria-selected="true">Küp oluşturma</button>
-  <button class="tab" id="tabPrism" type="button" role="tab" aria-selected="false">Prizmalar</button>
-  <button class="profile-chip" id="profileBtn" type="button" title="Profil fotoğrafını değiştirmek için tıklayın">
-    <div class="avatar" id="avatarBox">
-      <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
-        <circle cx="50" cy="36" r="18" fill="#ffffff"/>
-        <path d="M20 88 C20 66, 80 66, 80 88" fill="#ffffff"/>
-      </svg>
-    </div>
-    <div class="profile-txt"><b>Yahya</b><span>Profil Fotoğrafı</span></div>
-  </button>
-  <input type="file" id="avatarInput" accept="image/*" hidden>
-</div>
+<div class="tabs" role="tablist"><button class="tab on" id="tabCube" type="button" role="tab" aria-selected="true">Küp oluşturma</button><button class="tab" id="tabPrism" type="button" role="tab" aria-selected="false">Prizmalar</button></div>
 <div class="pane" id="paneCube" role="tabpanel">
 <div class="app">
   <section class="left">
@@ -213,6 +189,7 @@ function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function rowsOf(f){return (f==='top'||f==='bottom')?N:H}
 function msg(h,warn){var m=$('msg');m.className='msg'+(warn?' warn':'');m.innerHTML=h}
 
+/* Bloğun (x,y,z) konumunun her yüzdeki karesi [sütun, satır] */
 function cellOf(f,x,y,z){
   switch(f){
     case 'front': return [x,H-1-y];
@@ -223,6 +200,7 @@ function cellOf(f,x,y,z){
     default:      return [x,N-1-z];
   }
 }
+/* Kare seçilmiş yüzlerin hepsine uyan bloklar. Hiçbir yüzde seçim yoksa null. */
 function compute(){
   var act=NAMES.filter(function(f){return sel[f].some(Boolean)}),out=[];
   if(!act.length)return null;
@@ -236,6 +214,9 @@ function compute(){
   }
   return out;
 }
+
+/* Seçimleri çözümler: işaretli her kare, o yönden bakınca görülen ilk küpü seçer.
+   Karşılığında blok çıkmayan kare, diğer yüzlerle çelişir (küp oluşturulamaz). */
 function analyze(){
   var act=NAMES.filter(function(f){return sel[f].some(Boolean)});
   if(!act.length)return null;
@@ -256,6 +237,7 @@ function analyze(){
 }
 function clearBad(){NAMES.forEach(function(f){cells[f].forEach(function(c){c.classList.remove('bad')})})}
 
+/* ---------- Açılım (altı yüz) ---------- */
 function buildNet(){
   var net=$('net');net.innerHTML='';cards={};cells={};
   NAMES.forEach(function(f){
@@ -285,6 +267,7 @@ function buildNet(){
   });
 }
 
+/* ---------- 3B sahne ---------- */
 var view=$('view'),R=null,scene,camera,shape=null,edges=null,grid=null,shapeMat,edgeMat,gridMat;
 var theta=.7,phi=1.1,radius=16,spin=false;
 function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888888'}
@@ -295,6 +278,7 @@ function lines(arr,mat){
   g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(arr),3));
   var l=new THREE.LineSegments(g,mat);scene.add(l);return l;
 }
+/* Küpün altı yüzündeki kılavuz çizgiler */
 function buildGrid(){
   if(!R)return;grid=drop(grid);
   var s=[N,H,N],L=[];
@@ -305,213 +289,10 @@ function buildGrid(){
   });
   grid=lines(L,gridMat);
 }
+/* Şekil: seçilen küpler; dışa bakan her yüz, açılımdaki yüzün rengini alır */
 function buildShape(cubes){
   if(!R)return;
   shape=drop(shape);edges=drop(edges);
   if(!cubes.length)return;
   var has={},tiles=[];
-  cubes.forEach(function(v){has[(v[1]*N+v[0])*N+v[2]]=1});
-  cubes.forEach(function(v){DIRS.forEach(function(d){
-    var nb=v.slice();nb[d.a]+=d.s;
-    if(nb[0]>=0&&nb[0]<N&&nb[1]>=0&&nb[1]<H&&nb[2]>=0&&nb[2]<N&&has[(nb[1]*N+nb[0])*N+nb[2]])return;
-    tiles.push({v:v,d:d});
-  })});
-  var ox=-(N-1)/2,oy=-(H-1)/2,pos=[],nor=[],col=[],ln=[];
-  tiles.forEach(function(t){
-    var v=t.v,d=t.d,b1=(d.a+1)%3,b2=(d.a+2)%3,c=new THREE.Color(INFO[d.f][2]);
-    var q=[[-1,-1],[1,-1],[1,1],[-1,1]].map(function(k){
-      var p=[v[0]+ox,v[1]+oy,v[2]+ox];p[d.a]+=d.s*.5;p[b1]+=k[0]*.5;p[b2]+=k[1]*.5;return p;
-    });
-    [0,1,2,0,2,3].forEach(function(i){
-      pos.push(q[i][0],q[i][1],q[i][2]);
-      var n=[0,0,0];n[d.a]=d.s;nor.push(n[0],n[1],n[2]);col.push(c.r,c.g,c.b);
-    });
-    for(var i=0;i<4;i++){var p1=q[i],p2=q[(i+1)%4];ln.push(p1[0],p1[1],p1[2],p2[0],p2[1],p2[2])}
-  });
-  var g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));
-  g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));
-  g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(col),3));
-  shape=new THREE.Mesh(g,shapeMat);scene.add(shape);
-  edges=lines(ln,edgeMat);
-}
-
-function initScene(){
-  if(!window.THREE){view.textContent='3B görünüm yüklenemedi.';return}
-  try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}
-  catch(err){R=null;view.textContent='Bu cihazda 3B görünüm açılamadı.';return}
-  R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  view.appendChild(R.domElement);
-  scene=new THREE.Scene();
-  camera=new THREE.PerspectiveCamera(40,1,.1,300);
-  scene.add(camera);
-  scene.add(new THREE.AmbientLight(0xffffff,.8));
-  var dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(3,5,4);camera.add(dl);
-  shapeMat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
-  edgeMat=new THREE.LineBasicMaterial({color:0x141a26});
-  gridMat=new THREE.LineBasicMaterial({color:0x667388,transparent:true,opacity:.4});
-  applyTheme();
-  if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
-  new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true});
-  new ResizeObserver(function(){
-    var w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;
-    R.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
-  }).observe(view);
-
-  var P={},nP=0;
-  view.addEventListener('pointerdown',function(e){
-    P[e.pointerId]={x:e.clientX,y:e.clientY};nP++;
-    try{view.setPointerCapture(e.pointerId)}catch(_){}
-  });
-  view.addEventListener('pointermove',function(e){
-    var p=P[e.pointerId];if(!p)return;
-    if(nP===1){
-      theta-=(e.clientX-p.x)*.008;
-      phi=clamp(phi-(e.clientY-p.y)*.008,.12,Math.PI-.12);
-    }else if(nP===2){
-      var oid=Object.keys(P).filter(function(i){return +i!==e.pointerId})[0],o=P[oid];
-      if(o){
-        var d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);
-        if(d1>0)radius=clamp(radius*d0/d1,3,90);
-      }
-    }
-    p.x=e.clientX;p.y=e.clientY;
-  });
-  function rel(e){if(P[e.pointerId]){delete P[e.pointerId];nP=Math.max(0,nP-1)}}
-  view.addEventListener('pointerup',rel);
-  view.addEventListener('pointercancel',rel);
-  view.addEventListener('wheel',function(e){
-    e.preventDefault();radius=clamp(radius*Math.exp(e.deltaY*.0012),3,90);
-  },{passive:false});
-
-  var last=0;
-  (function frame(t){
-    requestAnimationFrame(frame);
-    var dt=Math.min((t-last)/1000||0,.1);last=t;
-    if(spin&&!nP)theta+=dt*.3;
-    var r=radius*Math.max(1,1.15/camera.aspect);
-    camera.position.set(r*Math.sin(phi)*Math.sin(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.cos(theta));
-    camera.lookAt(0,0,0);
-    R.render(scene,camera);
-  })(0);
-}
-
-function make(){
-  NAMES.forEach(function(f){sel[f]=new Array(N*rowsOf(f)).fill(0)});
-  $('oW').textContent=N;$('oH').textContent=H;
-  document.querySelectorAll('[data-k]').forEach(function(b){
-    var v=b.dataset.k==='W'?N:H,d=+b.dataset.d;
-    b.disabled=(d<0&&v<=1)||(d>0&&v>=12);
-  });
-  built=false;buildNet();buildGrid();buildShape([]);
-  radius=Math.max(N,H)*2.6+3;
-  msg('Küp hazır: '+N+'×'+H+'×'+N+' blok. Yüzlerde kareleri seçin.');
-}
-function gaps(cubes){
-  var has={},out=[],seen={};
-  function key(p){return (p[1]*N+p[0])*N+p[2]}
-  cubes.forEach(function(v){has[key(v)]=1});
-  for(var a=0;a<3;a++){
-    var ln={};
-    cubes.forEach(function(v){var o=v.slice();o[a]=0;var k=key(o);(ln[k]=ln[k]||[]).push(v)});
-    Object.keys(ln).forEach(function(k){
-      var arr=ln[k].sort(function(p,q){return p[a]-q[a]});
-      for(var i=1;i<arr.length;i++)for(var t=arr[i-1][a]+1;t<arr[i][a];t++){
-        var p=arr[i].slice();p[a]=t;var pk=key(p);
-        if(!has[pk]&&!seen[pk]){seen[pk]=1;out.push(p)}
-      }
-    });
-  }
-  return out;
-}
-function build(){
-  var r=analyze();
-  if(r===null){msg('Önce en az bir yüzde kare seçin.');return}
-  clearBad();
-  if(r.bad.length){
-    buildShape([]);built=false;
-    var per={};
-    r.bad.forEach(function(b){cells[b[0]][b[1]].classList.add('bad');per[b[0]]=(per[b[0]]||0)+1});
-    var parts=NAMES.filter(function(f){return per[f]}).map(function(f){
-      return '<b>'+INFO[f][0]+'</b> ('+INFO[f][1]+') yüzde '+per[f]+' kare';
-    });
-    msg('⚠️ Bu seçimlerle küp oluşturulamaz. '+(r.empty?'Seçilen yüzler birbiriyle kesişmiyor. ':'')+
-      'Kırmızı çerçeveli kareler diğer yüzlerle çelişiyor: '+parts.join(', ')+'. Bu kareleri kaldırın ya da diğer yüzlerde karşılık gelenleri de seçin.',true);
-    return;
-  }
-  buildShape(r.cubes);built=true;
-  var done='<b>'+r.cubes.length+'</b> küp oluşturuldu. Döndürmek için sürükleyin.',g=gaps(r.cubes);
-  if(!g.length){msg(done);return}
-  msg(done+' Karşılıklı küplerin arasında <b>'+g.length+'</b> boş küp yeri var. Ortadaki küpler de eklensin mi?'+
-    '<span class="ask"><button type="button" class="yes">Evet, ekle</button><button type="button" class="no">Hayır</button></span>');
-  document.querySelector('#msg .yes').onclick=function(){
-    buildShape(r.cubes.concat(g));
-    msg('<b>'+(r.cubes.length+g.length)+'</b> küp oluşturuldu (ortadakiler eklendi). Döndürmek için sürükleyin.');
-  };
-  document.querySelector('#msg .no').onclick=function(){msg(done)};
-}
-function buildMin(){
-  var r=analyze();
-  if(r===null||r.bad.length){build();return}
-  clearBad();
-  var vox=compute(),act=NAMES.filter(function(f){return sel[f].some(Boolean)}),A=act.length,id={},D=0,LB=0;
-  act.forEach(function(f){var c=0;sel[f].forEach(function(on,i){if(on){id[f+i]=D++;c++}});LB=Math.max(LB,c)});
-  var vc=vox.map(function(v){return act.map(function(f){var c=cellOf(f,v[0],v[1],v[2]);return id[f+(c[1]*N+c[0])]})});
-  var dc=[],cnt=new Array(D).fill(0),left=D,g=[],pick=[],nodes=0,LIM=200000,capped=false,d,j;
-  for(d=0;d<D;d++)dc.push([]);
-  vc.forEach(function(cs,j){cs.forEach(function(d){dc[d].push(j)})});
-  while(left){
-    var bj=0,bg=-1;
-    vc.forEach(function(cs,j){var n=0;cs.forEach(function(d){if(!cnt[d])n++});if(n>bg){bg=n;bj=j}});
-    g.push(bj);vc[bj].forEach(function(d){if(!cnt[d]++)left--});
-  }
-  for(j=g.length-1;j>=0;j--){var cs0=vc[g[j]];if(cs0.every(function(d){return cnt[d]>1})){cs0.forEach(function(d){cnt[d]--});g.splice(j,1)}}
-  function dfs(k,lf){
-    if(!lf)return true;
-    if(k<1||lf>k*A||++nodes>LIM)return false;
-    var bd=-1,bn=1e9,e;
-    for(e=0;e<D;e++)if(!cnt[e]&&dc[e].length<bn){bn=dc[e].length;bd=e}
-    for(var q=0;q<dc[bd].length;q++){
-      var v=dc[bd][q],cs=vc[v],nl=lf;
-      cs.forEach(function(e){if(!cnt[e]++)nl--});pick.push(v);
-      if(dfs(k-1,nl))return true;
-      pick.pop();cs.forEach(function(e){cnt[e]--});
-    }
-    return false;
-  }
-  var best=g;
-  for(var k=LB;k<g.length;k++){
-    cnt=new Array(D).fill(0);pick=[];nodes=0;
-    if(dfs(k,D)){best=pick.slice();break}
-    if(nodes>LIM){capped=true;break}
-  }
-  buildShape(best.map(function(j){return vox[j]}));built=true;
-  msg('En az <b>'+best.length+'</b> küple oluşturuldu'+(capped?' (bulunan en küçük çözüm)':'')+'. Tüm seçimleri sağlayan en fazla küp sayısı: <b>'+vox.length+'</b>.');
-}
-function updateSpinUI(){
-  var btn=$('spinBtn');
-  btn.classList.toggle('active',spin);
-  btn.setAttribute('aria-pressed',spin?'true':'false');
-  btn.textContent=spin?'↻ Otomatik Dönüş: Açık':'↻ Otomatik Dönüş: Kapalı';
-}
-document.querySelectorAll('[data-k]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var d=+b.dataset.d;
-    if(b.dataset.k==='W')N=clamp(N+d,1,12);else H=clamp(H+d,1,12);
-    make();
-  });
-});
-$('build').addEventListener('click',build);$('buildMin').addEventListener('click',buildMin);
-$('clear').addEventListener('click',make);$('zi').addEventListener('click',function(){radius=clamp(radius*.85,3,90)});
-$('zo').addEventListener('click',function(){radius=clamp(radius*1.18,3,90)});$('spinBtn').addEventListener('click',function(){
-  spin=!spin;
-  updateSpinUI();
-});
-updateSpinUI();
-initScene();
-make();
-})();
-</script>
-<script>
-(function(){
-var $=function(i){return document.getElementById(i)},NM={3:'Ü
+  cubes.forEach(function(v){has[(v[1]*N+v[0
