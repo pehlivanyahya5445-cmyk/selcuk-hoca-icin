@@ -560,7 +560,7 @@ function draw(){
     x.fillStyle=F.c;x.fill();x.stroke();
     if(F.t){var cx=0,cy2=0;F.p.forEach(function(q){cx+=q[0];cy2+=q[1]});x.fillStyle='#141a26';x.font='700 '+Math.round(w/30)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Taban',cx/F.p.length,cy2/F.p.length)}
   });
-  /* Açılımda eşit kenarları aynı sayıda kısa çizgiyle işaretle. */
+  /* Açılımda aynı uzunluktaki bütün kenarlara aynı işaret sayısını ver. */
   if(S.net){
     function tick(p1,p2,count){
       var dx=p2[0]-p1[0],dy=p2[1]-p1[1],len=Math.hypot(dx,dy);
@@ -575,20 +575,29 @@ function draw(){
       }
       x.strokeStyle='#182235';x.lineWidth=Math.max(2,w/420);x.lineCap='round';x.stroke();
     }
+    /* Kenar uzunluklarını gerçek cm değerlerine göre grupla. En kısa uzunluk 1,
+       sonraki farklı uzunluk 2, sonraki 3 çizgi alır. */
+    var lengths=[S.h];
+    for(var li=0;li<S.n;li++)lengths.push(sd(li));
+    var unique=[];
+    lengths.forEach(function(v){if(!unique.some(function(u){return Math.abs(u-v)<0.001}))unique.push(v)});
+    unique.sort(function(a,b){return a-b});
+    function markCount(length){return unique.findIndex(function(v){return Math.abs(v-length)<0.001})+1}
     faces.forEach(function(F){
       if(F.sideIndex!==undefined){
-        var p=F.p,i=F.sideIndex;
-        /* Tüm yan yüzlerin yükseklik kenarları eşittir: bir çizgi. */
-        tick(p[0],p[3],1);tick(p[1],p[2],1);
-        /* Taban kenarları: dikdörtgen tabanda a ve b farklıysa ayrı işaret. */
-        var count=S.rect?(i%2===0?1:2):1;
-        tick(p[0],p[1],count);tick(p[3],p[2],count);
+        var p=F.p,i=F.sideIndex,sideLen=sd(i);
+        /* Yan yüzün iki dikey kenarı prizma yüksekliğidir. */
+        tick(p[0],p[3],markCount(S.h));
+        tick(p[1],p[2],markCount(S.h));
+        /* Yan yüzün üst ve alt kenarları taban kenarıyla aynı uzunluktadır. */
+        tick(p[0],p[1],markCount(sideLen));
+        tick(p[3],p[2],markCount(sideLen));
       }
       if(F.t){
-        /* Tabanın çevresindeki kenarlar, yan yüzlerdeki karşılıklarıyla eşleşir. */
+        /* Taban çevresindeki kenarlar da aynı uzunluktaki yan yüz kenarıyla eşleşir. */
         for(var e=0;e<F.p.length;e++){
-          var baseCount=S.rect?(e%2===0?1:2):1;
-          tick(F.p[e],F.p[(e+1)%F.p.length],baseCount);
+          var edgeLen= S.rect ? (e%2===0?S.a:S.b) : S.a;
+          tick(F.p[e],F.p[(e+1)%F.p.length],markCount(edgeLen));
         }
       }
     });
