@@ -1,9 +1,10 @@
-</script><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blok Küp Oluşturucu</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,8 90,30 50,52 10,30' fill='%23f5f5f2' stroke='%23141a26' stroke-width='4' stroke-linejoin='round'/%3E%3Cpolygon points='10,30 50,52 50,94 10,72' fill='%23f08a2c' stroke='%23141a26' stroke-width='4' stroke-linejoin='round'/%3E%3Cpolygon points='50,52 90,30 90,72 50,94' fill='%232e9e5b' stroke='%23141a26' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
   box-sizing:border-box;
@@ -443,132 +444,4 @@ function buildMin(){
   if(r===null||r.bad.length){build();return}
   clearBad();
   var vox=compute(),act=NAMES.filter(function(f){return sel[f].some(Boolean)}),A=act.length,id={},D=0,LB=0;
-  act.forEach(function(f){var c=0;sel[f].forEach(function(on,i){if(on){id[f+i]=D++;c++}});LB=Math.max(LB,c)});
-  var vc=vox.map(function(v){return act.map(function(f){var c=cellOf(f,v[0],v[1],v[2]);return id[f+(c[1]*N+c[0])]})});
-  var dc=[],cnt=new Array(D).fill(0),left=D,g=[],pick=[],nodes=0,LIM=200000,capped=false,d,j;
-  for(d=0;d<D;d++)dc.push([]);
-  vc.forEach(function(cs,j){cs.forEach(function(d){dc[d].push(j)})});
-  while(left){
-    var bj=0,bg=-1;
-    vc.forEach(function(cs,j){var n=0;cs.forEach(function(d){if(!cnt[d])n++});if(n>bg){bg=n;bj=j}});
-    g.push(bj);vc[bj].forEach(function(d){if(!cnt[d]++)left--});
-  }
-  for(j=g.length-1;j>=0;j--){var cs0=vc[g[j]];if(cs0.every(function(d){return cnt[d]>1})){cs0.forEach(function(d){cnt[d]--});g.splice(j,1)}}
-  function dfs(k,lf){
-    if(!lf)return true;
-    if(k<1||lf>k*A||++nodes>LIM)return false;
-    var bd=-1,bn=1e9,e;
-    for(e=0;e<D;e++)if(!cnt[e]&&dc[e].length<bn){bn=dc[e].length;bd=e}
-    for(var q=0;q<dc[bd].length;q++){
-      var v=dc[bd][q],cs=vc[v],nl=lf;
-      cs.forEach(function(e){if(!cnt[e]++)nl--});pick.push(v);
-      if(dfs(k-1,nl))return true;
-      pick.pop();cs.forEach(function(e){cnt[e]--});
-    }
-    return false;
-  }
-  var best=g;
-  for(var k=LB;k<g.length;k++){
-    cnt=new Array(D).fill(0);pick=[];nodes=0;
-    if(dfs(k,D)){best=pick.slice();break}
-    if(nodes>LIM){capped=true;break}
-  }
-  buildShape(best.map(function(j){return vox[j]}));built=true;
-  msg('En az <b>'+best.length+'</b> küple oluşturuldu'+(capped?' (bulunan en küçük çözüm)':'')+'. Tüm seçimleri sağlayan en fazla küp sayısı: <b>'+vox.length+'</b>.');
-}
-
-function updateSpinUI(){
-  var btn=$('spinBtn');
-  btn.classList.toggle('active',spin);
-  btn.setAttribute('aria-pressed',spin?'true':'false');
-  btn.textContent=spin?'↻ Otomatik Dönüş: Açık':'↻ Otomatik Dönüş: Kapalı';
-}
-
-document.querySelectorAll('[data-k]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var d=+b.dataset.d;
-    if(b.dataset.k==='W')N=clamp(N+d,1,12);else H=clamp(H+d,1,12);
-    make();
-  });
-});
-$('build').addEventListener('click',build);
-$('buildMin').addEventListener('click',buildMin);
-$('clear').addEventListener('click',make);
-$('zi').addEventListener('click',function(){radius=clamp(radius*.85,3,90)});
-$('zo').addEventListener('click',function(){radius=clamp(radius*1.18,3,90)});
-$('spinBtn').addEventListener('click',function(){
-  spin=!spin;
-  updateSpinUI();
-});
-
-updateSpinUI();
-initScene();
-make();
-})();
-</script>
-<script>
-(function(){
-var $=function(i){return document.getElementById(i)},NM={3:'Üçgen',4:'Kare',5:'Beşgen',6:'Altıgen',r:'Dikdörtgen'},FN={3:'Düzgün üçgen dik prizma',4:'Kare dik prizma',5:'Düzgün beşgen dik prizma',6:'Düzgün altıgen dik prizma',r:'Dikdörtgen prizma'},COL=['#f08a2c','#2e9e5b','#4a74d9','#d9534f','#e0b52e','#8a63c9'],S={n:3,a:4,b:3,rect:false,h:6,yaw:.7,pit:.45,net:false,spin:true,drag:false};
-function tab(k){['Cube','Prism'].forEach(function(t){var on=t===k;$('pane'+t).hidden=!on;$('tab'+t).classList.toggle('on',on);$('tab'+t).setAttribute('aria-selected',on?'true':'false')})}
-$('tabCube').onclick=function(){tab('Cube')};$('tabPrism').onclick=function(){tab('Prism')};
-Object.keys(NM).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='pb';b.dataset.n=k;b.textContent=NM[k]+' prizma';b.onclick=function(){S.rect=k==='r';S.n=S.rect?4:+k;upd()};$('pN').appendChild(b)});
-$('pA').oninput=function(){S.a=+this.value;upd()};$('pB').oninput=function(){S.b=+this.value;upd()};$('pH').oninput=function(){S.h=+this.value;upd()};
-$('pMode').onclick=function(){S.net=!S.net;upd()};$('pSpin').onclick=function(){S.spin=!S.spin;upd()};
-function f(v){return (Math.round(v*10)/10).toString().replace('.',',')}
-function upd(){
-  var n=S.n,a=S.a,b=S.b,h=S.h,R=S.rect,A=R?a*b:n*a*a/(4*Math.tan(Math.PI/n)),pe=R?2*(a+b):n*a,L=pe*h,T=2*A+L;
-  document.querySelectorAll('.pb').forEach(function(b){var on=b.dataset.n==='r'?R:(!R&&+b.dataset.n===n);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
-  $('pAo').textContent=a;$('pHo').textContent=h;$('pBo').textContent=b;$('pBrow').hidden=!R;
-  $('pMode').textContent=S.net?'3B görünüme dön':'Açılımı göster';
-  $('pSpin').textContent=S.spin?'Dönmeyi durdur':'Döndür';$('pSpin').disabled=S.net;
-  $('pInfo').innerHTML='<b>'+FN[R?'r':n]+'</b> (a = '+a+' cm, '+(R?'b = '+b+' cm, ':'')+'h = '+h+' cm)<br>'+
-   'Yüz sayısı: 2 taban + '+n+' yan yüz = <b>'+(n+2)+'</b><br>'+
-   'Köşe sayısı: 2 × '+n+' = <b>'+2*n+'</b><br>'+
-   'Ayrıt sayısı: 3 × '+n+' = <b>'+3*n+'</b><br>'+
-   'Taban alanı: '+(R?a+' × '+b+' = ':'')+'<b>'+f(A)+' cm²</b><br>'+
-   'Yan yüzlerin alanı: taban çevresi × h = '+pe+' × '+h+' = <b>'+f(L)+' cm²</b><br>'+
-   'Yüzey alanı: 2 × '+f(A)+' + '+f(L)+' = <b>'+f(T)+' cm²</b><br>'+
-   'Hacim: taban alanı × h = '+f(A)+' × '+h+' = <b>'+f(A*h)+' cm³</b>';
-}
-function sd(i){return S.rect&&i%2?S.b:S.a}
-function poly(sg,y0){var p=[],q=[0,y0],t=0,i;for(i=0;i<S.n;i++){p.push(q.slice());q=[q[0]+Math.cos(t)*sd(i),q[1]+Math.sin(t)*sd(i)];t+=sg*2*Math.PI/S.n}return p}
-function draw(){
-  var c=$('pCv'),d=Math.min(window.devicePixelRatio||1,2),w=c.clientWidth*d|0,hh=c.clientHeight*d|0;
-  if(!w||!hh)return;
-  if(c.width!==w||c.height!==hh){c.width=w;c.height=hh}
-  var x=c.getContext('2d'),n=S.n,a=S.a,h=S.h,i,faces=[];
-  x.clearRect(0,0,w,hh);x.lineJoin='round';x.lineWidth=Math.max(2,w/320);
-  x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--edge')||'#141a26';
-  if(S.net){
-    var tp=poly(1,0),bt=poly(-1,-h),all=tp.concat(bt),m=w*.06;
-    var xw=0;for(i=0;i<n;i++){var w2=sd(i);faces.push({p:[[xw,0],[xw+w2,0],[xw+w2,-h],[xw,-h]],c:COL[i%6]});xw+=w2;all.push([xw,-h])}
-    faces.push({p:tp,c:'#f5f5f2',t:1},{p:bt,c:'#f5f5f2',t:1});
-    var xs=all.map(function(q){return q[0]}),ys=all.map(function(q){return q[1]}),x0=Math.min.apply(0,xs),y1=Math.max.apply(0,ys),bw=Math.max.apply(0,xs)-x0,bh=y1-Math.min.apply(0,ys),s=Math.min((w-2*m)/bw,(hh-2*m)/bh),ox=(w-bw*s)/2,oy=(hh-bh*s)/2;
-    faces.forEach(function(F){F.p=F.p.map(function(q){return [ox+(q[0]-x0)*s,oy+(y1-q[1])*s]})});
-  }else{
-    var r=S.rect?Math.hypot(a,S.b)/2:a/(2*Math.sin(Math.PI/n)),cy=Math.cos(S.yaw),sy=Math.sin(S.yaw),cp=Math.cos(S.pit),sp=Math.sin(S.pit),sc=.42*Math.min(w,hh)/Math.hypot(r,h/2),B=[],T=[];
-    var pr=function(px,py,pz){var x1=px*cy+pz*sy,z1=-px*sy+pz*cy;return [w/2+x1*sc,hh/2-(py*cp-z1*sp)*sc,py*sp+z1*cp]};
-    for(i=0;i<n;i++){var g=2*Math.PI*i/n,vx=S.rect?[-1,1,1,-1][i]*a/2:r*Math.cos(g),vz=S.rect?[-1,-1,1,1][i]*S.b/2:r*Math.sin(g);B.push(pr(vx,-h/2,vz));T.push(pr(vx,h/2,vz))}
-    faces.push({p:T,c:'#f5f5f2'},{p:B,c:'#e5e1d4'});
-    for(i=0;i<n;i++){var j=(i+1)%n;faces.push({p:[B[i],B[j],T[j],T[i]],c:COL[i%6]})}
-    faces.forEach(function(F){F.z=F.p.reduce(function(u,q){return u+q[2]},0)/F.p.length});
-    faces.sort(function(u,v){return u.z-v.z});
-  }
-  faces.forEach(function(F){
-    x.beginPath();F.p.forEach(function(q,k){k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();
-    x.fillStyle=F.c;x.fill();x.stroke();
-    if(F.t){var cx=0,cy2=0;F.p.forEach(function(q){cx+=q[0];cy2+=q[1]});x.fillStyle='#141a26';x.font='700 '+Math.round(w/30)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Taban',cx/F.p.length,cy2/F.p.length)}
-  });
-}
-var cv=$('pCv'),last=null;
-cv.onpointerdown=function(e){S.drag=true;last=[e.clientX,e.clientY];try{cv.setPointerCapture(e.pointerId)}catch(_){}};
-cv.onpointermove=function(e){if(!S.drag||S.net)return;S.yaw+=(e.clientX-last[0])*.01;S.pit=Math.max(-1.3,Math.min(1.3,S.pit+(e.clientY-last[1])*.01));last=[e.clientX,e.clientY]};
-cv.onpointerup=cv.onpointercancel=function(){S.drag=false};
-(function loop(){if(!$('panePrism').hidden){if(S.spin&&!S.net&&!S.drag)S.yaw+=.012;draw()}requestAnimationFrame(loop)})();
-upd();
-})();
-</script>
-</body>
-</html>
-</body>
-</html>      
+  act.forEach(function(f){var c=0;sel[f].for
